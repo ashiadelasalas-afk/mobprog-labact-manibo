@@ -50,7 +50,7 @@ class _ProfileScreenState extends State<ProfileScreen>
                   height: 200.h,
                   width: double.infinity,
                   child: AppImage(
-                    url: 'https://picsum.photos/id/1018/1000/900',
+                    url: 'assets/images/nya.png',
                     width: double.infinity,
                     height: 200.h,
                     fallback: Container(color: FB_LIGHT_PRIMARY),
@@ -202,7 +202,6 @@ class _ProfileScreenState extends State<ProfileScreen>
     }
   }
 
-  // Enhancement 3: reuse PostCard as wall posts
   Widget _posts() {
     return const Column(
       children: [
@@ -215,10 +214,10 @@ class _ProfileScreenState extends State<ProfileScreen>
         ),
         PostCard(
           userName: PROFILE_NAME,
-          postContent: 'Network image test using PostCard.',
+          postContent: 'GO NU!',
           numOfLikes: 40,
           date: 'December 3',
-          imageUrl: 'https://picsum.photos/id/237/600/400',
+          imageUrl: 'assets/images/bark.png',
           profileImageUrl: PROFILE_PIC,
         ),
         PostCard(
@@ -231,14 +230,14 @@ class _ProfileScreenState extends State<ProfileScreen>
         ),
         PostCard(
           userName: PROFILE_NAME,
-          postContent: 'No image and no profile picture, so it uses the fallback.',
+          postContent: 'Sana tumagos ngayong 2nd term!',
           date: 'December 1',
+          profileImageUrl: PROFILE_PIC,
         ),
       ],
     );
   }
 
-  // Enhancement 4: About tab. Change these to your own details.
   Widget _about() {
     return Column(
       children: [
@@ -261,25 +260,34 @@ class _ProfileScreenState extends State<ProfileScreen>
           icon: Icon(Icons.phone_android, size: 35.sp),
         ),
         const CustomInformation(
-          name: 'Network image example',
-          post: 'Loaded from the internet',
-          description: 'imageUrl starts with http',
-          imageUrl: 'https://picsum.photos/id/1062/200/200',
+          name: 'Instagram',
+          post: 'jheceee_',
+          description: 'Follow me!',
+          imageUrl: 'assets/images/ig.png',
         ),
       ],
     );
   }
 
-  // Enhancement 5: Photos tab using GridView
   Widget _photos() {
     final List<String> photos = [
-      'https://picsum.photos/id/237/400/400',
-      'https://picsum.photos/id/1025/400/400',
-      'https://picsum.photos/id/1074/400/400',
-      'assets/images/my_photo.jpeg',
+      'assets/images/nya.png',
+      'assets/images/me.png',
+      'assets/images/JULI.jpg',
       PROFILE_PIC,
-      '', // empty value shows the fallback
+      '', 
     ];
+GridView.builder(
+  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+    crossAxisCount: 2,
+    crossAxisSpacing: 10,
+    mainAxisSpacing: 10,
+  ),
+  itemCount: photos.length, // not a fixed number like 5
+  itemBuilder: (context, index) {
+    return Image.asset(photos[index], fit: BoxFit.cover);
+  },
+)
 
     return GridView.count(
       shrinkWrap: true,
