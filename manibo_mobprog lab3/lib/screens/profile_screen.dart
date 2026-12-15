@@ -277,17 +277,6 @@ class _ProfileScreenState extends State<ProfileScreen>
       PROFILE_PIC,
       '', 
     ];
-GridView.builder(
-  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-    crossAxisCount: 2,
-    crossAxisSpacing: 10,
-    mainAxisSpacing: 10,
-  ),
-  itemCount: photos.length, // not a fixed number like 5
-  itemBuilder: (context, index) {
-    return Image.asset(photos[index], fit: BoxFit.cover);
-  },
-)
 
     return GridView.count(
       shrinkWrap: true,
